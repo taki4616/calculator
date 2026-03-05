@@ -203,11 +203,11 @@ def calculate(expression):
     """
     # convert string to tokens
     tokens = string_to_tokens(expression)
-    print(f"Tokens: {tokens}")
+    #print(f"Tokens: {tokens}")
 
     # convert infix to postfix
     postfix = infix_to_postfix(tokens)
-    print(f"Postfix: {postfix}")
+    #print(f"Postfix: {postfix}")
 
     # evaluate the postfix
     result = evaluate_postfix(postfix)
@@ -215,9 +215,11 @@ def calculate(expression):
     return result
 
 # THE COMPLETE CALCULATOR TEST!
+"""
 print("\n" + "=" * 50)
 print("COMPLETE CALCULATOR - FROM STRING TO ANSWER!")
 print("=" * 50)
+"""
 
 expressions = [
     "3 + 5 * 2",
@@ -235,3 +237,32 @@ for expr in expressions:
     result = calculate(expr)
     print(f"Answer: {result}")
     print("-" * 50)
+
+def interactive_mode():
+    """
+    Run the calculator in interactive mode.
+    User can type expressions and get answers.
+    """
+    """
+    print("=" * 50)
+    print("CALCULATOR - Interactive Mode")
+    print("Type an expression (or 'quit' to exit)")
+    print("Examples: 3 + 5, (2 + 3) * 4, 2 ^ 3")
+    print("=" * 50)
+    """
+
+    while True:
+        expr = input("\nEnter expression: ")
+
+        if expr == 'quit':
+            break
+
+        try:
+            result = calculate(expr)
+            print(f"Answer: {result}")
+        except Exception as e:
+            print(f"Error: {e}")
+    print("\nGoodbye!")
+
+
+interactive_mode()
